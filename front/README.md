@@ -1,52 +1,53 @@
 # 🚀 Job Application Platform - Frontend
 
-Modern, Responsive Job Board Interface
+Modern, Responsive Job Board Interface for RIWI Coders
 Astro • React • Tailwind CSS • Vite
 
-## 📌 Descripción general del proyecto
+## 📌 Project Overview
 
-Este es el frontend de la plataforma de empleabilidad RIWI. Proporciona una interfaz de usuario intuitiva y de alto rendimiento para que los coders busquen y apliquen a vacantes, y para que los gestores y administradores manejen el flujo de talento de manera eficiente.
+This project is the frontend interface for the RIWI Employability Platform. It provides an intuitive and high-performance user experience for coders to search and apply for job vacancies, and for managers and administrators to handle the talent pipeline efficiently.
 
-La aplicación está construida con **Astro** para un rendimiento óptimo y **React** para la interactividad dinámica, utilizando **Tailwind CSS** para un diseño premium y moderno.
+Built with **Astro** for optimal performance and **React** for dynamic interactivity, the platform features a premium design powered by **Tailwind CSS**.
 
 ---
 
 ## ✨ Features
 
-### 🎨 Experiencia de Usuario (UX)
-- **Diseño Premium**: Interfaz moderna con animaciones sutiles y micro-interacciones.
-- **Responsive Design**: Totalmente adaptado para móviles, tablets y escritorio.
-- **Dashboards Personalizados**: Vistas únicas según el rol del usuario (Admin, Gestor, Coder).
-- **Feedback en Tiempo Real**: Estados de carga, mensajes de error y confirmaciones de éxito.
+### 👥 System Roles & Views
+The interface dynamically adapts based on the authenticated user's role:
+- **Coder/Agent**: 
+  - Browse vacancies with advanced search and filtering.
+  - One-click application process (no page reloads).
+  - Personal dashboard to track application statuses.
+- **Manager (Gestor)**:
+  - Dedicated vacancy management dashboard.
+  - Quick vacancy creation form.
+  - Candidate review system with status updates (Review, Accepted, Rejected).
+- **Administrator**:
+  - Full access to user management (List, Create, Delete).
+  - Global oversight of all vacancies and applications.
 
-### 👥 Vistas por Rol
-- **Coder/Agente**:
-  - Exploración de vacantes con filtros avanzados.
-  - Postulación en un solo clic (sin recargas de página).
-  - Seguimiento del estado de postulaciones.
-- **Gestor**:
-  - Panel de administración de vacantes.
-  - Creación rápida de ofertas.
-  - Revisión y cambio de estado de candidatos.
-- **Administrador**:
-  - Control total de usuarios y roles.
-  - Gestión global de la plataforma.
+### 🎨 Premium UI/UX
+- **Modern Design**: Clean, professional aesthetic with subtle animations and micro-interactions.
+- **Fully Responsive**: Optimized experience across mobile, tablet, and desktop devices.
+- **Real-time Feedback**: Loading states, error handling, and success confirmations for all actions.
+- **Dynamic Navigation**: Role-based menu items that appear/disappear based on permissions.
 
-### 🔐 Seguridad y Flujo
-- **Protección de Rutas**: Acceso restringido según autenticación y roles.
-- **Persistencia de Sesión**: Manejo seguro de JWT en `localStorage`.
-- **Redirección Inteligente**: Flujo optimizado desde el login hasta la acción deseada.
+### 🔐 Security & Flow
+- **Route Protection**: Restricted access to sensitive pages based on JWT and Roles.
+- **Session Persistence**: Secure handling of authentication tokens in `localStorage`.
+- **Smart Redirection**: Optimized login flow that remembers the user's intended destination.
 
 ---
 
 ## 🛠 Tech Stack
 
-- **Framework**: [Astro](https://astro.build/)
+- **Framework**: [Astro](https://astro.build/) (v5+)
 - **UI Library**: [React](https://reactjs.org/)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
 - **State Management**: React Hooks (useState, useEffect)
-- **API Client**: Fetch API (Estandarizado en `api.js`)
-- **Icons/Media**: Lucide Icons & Custom SVG
+- **API Client**: Standardized Fetch API (centralized in `api.js`)
+- **Build Tool**: Vite
 
 ---
 
@@ -69,6 +70,7 @@ La aplicación está construida con **Astro** para un rendimiento óptimo y **Re
    ```bash
    npm run dev
    ```
+   Access the app at: **http://localhost:4321**
 
 4. **Build for Production**:
    ```bash
@@ -81,39 +83,35 @@ La aplicación está construida con **Astro** para un rendimiento óptimo y **Re
 
 ```
 src/
-├── components/        # Componentes React (UI, Forms, Lists)
-├── layouts/           # Layouts de Astro (MainLayout)
-├── pages/             # Rutas de la aplicación (Astro Pages)
-├── services/          # Lógica de API y autenticación (api.js)
-└── styles/            # Estilos globales y Tailwind config
+├── components/        # React Components (UI, Forms, Lists, Dashboards)
+├── layouts/           # Astro Layouts (MainLayout with CSP & SEO)
+├── pages/             # Application Routes (Astro Pages)
+├── services/          # API Integration & Auth Logic (api.js)
+└── styles/            # Global CSS & Tailwind Configuration
 ```
 
 ---
 
-## 📋 Flujos Principales
+## 📋 Business Rules (Frontend Logic)
 
-### 1. Registro e Inicio de Sesión
-El usuario aterriza en la página principal (`/`), que sirve como login. Una vez autenticado, es redirigido a `/vacancies` o a su panel correspondiente.
-
-### 2. Proceso de Postulación
-Los coders pueden ver detalles de una vacante y aplicar directamente. El botón cambia de estado a "Postulado" instantáneamente sin recargar la página, mejorando la retención del usuario.
-
-### 3. Panel Administrativo
-Los administradores y gestores tienen acceso a herramientas de CRUD para vacantes, usuarios y postulaciones, centralizando toda la operación en una sola interfaz.
+1. **Authentication First**: The home page (`/`) serves as the login entry point. Unauthenticated users are redirected here.
+2. **Role-Based Access**: Components like `AdminUserList` or `CreateVacancyForm` only render if the user has the required role.
+3. **Seamless Applications**: Clicking "Apply" updates the UI state to "Applied" immediately after a successful API call without refreshing the page.
+4. **Validation**: Forms include client-side validation to ensure data integrity before hitting the API.
 
 ---
 
-## 🔐 Configuración de API
+## 🔐 API Integration
 
-La comunicación con el backend se centraliza en `src/services/api.js`. Este servicio maneja automáticamente:
-- Inserción de `X-API-KEY`.
-- Inserción del token `Bearer` en cabeceras.
-- Manejo estandarizado de errores del servidor.
+The frontend communicates with the NestJS backend through a centralized service in `src/services/api.js`. This service handles:
+- Automatic inclusion of the `X-API-KEY`.
+- Injection of the `Bearer` JWT token in headers for protected routes.
+- Standardized error parsing and user-friendly message generation.
 
 ---
 
-## 📦 Entregables
+## 📦 Deliverables
 
-- **Código Fuente**: Repositorio optimizado.
-- **Build**: Carpeta `dist/` lista para despliegue estático.
-- **Documentación**: Este README detallado.
+- **Source Code**: Fully documented and modular repository.
+- **Production Build**: Optimized static assets in the `dist/` folder.
+- **Documentation**: Comprehensive README and inline code comments.
