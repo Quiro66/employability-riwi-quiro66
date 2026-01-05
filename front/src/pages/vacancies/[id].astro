@@ -1,0 +1,12 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import VacancyDetails from "../../components/VacancyDetails.jsx";
+
+const { id } = Astro.params;
+---
+
+<MainLayout title="Detalles de la Vacante">
+  <div class="container">
+    <VacancyDetails id={id} client:load />
+  </div>
+</MainLayout>

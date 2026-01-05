@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Platform Client</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .card { border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; border-radius: 5px; }
+        .btn { padding: 5px 10px; cursor: pointer; background-color: #007bff; color: white; border: none; border-radius: 3px; }
+        .btn:disabled { background-color: #ccc; }
+        #login-section, #vacancies-section { margin-bottom: 20px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Job Platform</h1>
+
+        <!-- Login Section -->
+        <div id="login-section">
+            <h2>Login</h2>
+            <input type="email" id="email" placeholder="Email" value="coder@jobplatform.com">
+            <input type="password" id="password" placeholder="Password" value="CoderPass123">
+            <button class="btn" onclick="login()">Login</button>
+            <p id="login-message"></p>
+        </div>
+
+        <!-- Vacancies Section -->
+        <div id="vacancies-section" class="hidden">
+            <h2>Active Vacancies</h2>
+            <p>Logged in as: <span id="user-email"></span> <button class="btn" onclick="logout()">Logout</button></p>
+            <div id="vacancies-list"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

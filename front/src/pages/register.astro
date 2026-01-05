@@ -1,0 +1,10 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import RegisterForm from "../components/RegisterForm.jsx";
+---
+
+<MainLayout title="Registro">
+  <div class="container">
+    <RegisterForm client:load />
+  </div>
+</MainLayout>

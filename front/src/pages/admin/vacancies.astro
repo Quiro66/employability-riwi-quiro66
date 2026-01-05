@@ -1,0 +1,14 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import AdminVacancyList from "../../components/AdminVacancyList.jsx";
+---
+
+<MainLayout title="Gestión de Vacantes">
+  <div class="container">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-3xl font-bold text-gray-900">Gestión de Vacantes</h1>
+      <a href="/dashboard" class="btn btn-outline">Volver al Panel</a>
+    </div>
+    <AdminVacancyList client:only="react" />
+  </div>
+</MainLayout>

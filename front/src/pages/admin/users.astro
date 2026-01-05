@@ -1,0 +1,15 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AdminUserList from '../../components/AdminUserList.jsx';
+---
+
+<Layout title="Gestión de Usuarios - JobPlatform">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="mb-8">
+      <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">Panel de Administración</h1>
+      <p class="mt-2 text-lg text-gray-600">Administra los usuarios y sus roles en la plataforma.</p>
+    </div>
+
+    <AdminUserList client:load />
+  </main>
+</Layout>

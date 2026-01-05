@@ -1,0 +1,11 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import VacanciesList from "../components/VacanciesList.jsx";
+---
+
+<MainLayout title="Vacantes">
+  <div class="container">
+    <h1 class="text-3xl font-bold text-gray-900 mb-6">Vacantes disponibles</h1>
+    <VacanciesList client:load />
+  </div>
+</MainLayout>

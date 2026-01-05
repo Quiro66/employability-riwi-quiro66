@@ -1,0 +1,10 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Dashboard from "../components/Dashboard.jsx";
+---
+
+<MainLayout title="Mi Panel">
+  <div class="container">
+    <Dashboard client:load />
+  </div>
+</MainLayout>
